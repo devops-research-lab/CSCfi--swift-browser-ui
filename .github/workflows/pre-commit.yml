@@ -1,10 +1,4 @@
 name: pre-commit
-
-on:
-  pull_request:
-  push:
-    branches: [main]
-
 jobs:
   pre-commit:
     runs-on: ubuntu-latest
@@ -13,3 +7,9 @@ jobs:
     - uses: actions/setup-python@v5
     - run: pip install mypy .[dev]
     - uses: pre-commit/action@v3.0.1
+'on':
+  pull_request: null
+  push:
+    branches:
+    - main
+  workflow_dispatch: null
